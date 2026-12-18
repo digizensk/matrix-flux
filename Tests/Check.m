@@ -2,6 +2,7 @@
 #import <QuartzCore/QuartzCore.h>
 #import "FluxRenderer.h"
 #import <time.h>
+#import "FluxTiming.h"
 
 #define CHECK(x) do { if (!(x)) { fprintf(stderr, "Failed at line %d: %s\n", __LINE__, #x); exit(1); } } while (0)
 
@@ -60,11 +61,18 @@ static void testWindow(Class cls, NSScreen *screen, BOOL preview) {
     for (int i=0; i<3; i++) {
         [saver startAnimation];
         CHECK(saver.isAnimating);
+        CADisplayLink *link = [saver valueForKey:@"link"];
+        CHECK(preview ? link == nil : link != nil);
+        if (link) {
+            float rate = link.preferredFrameRateRange.preferred;
+            CHECK(rate > 0 && rate <= 120);
+        }
         [saver animateOneFrame];
         [CATransaction flush];
         CHECK(NSEqualSizes(surface.drawableSize, [window convertRectToBacking:window.contentView.bounds].size));
         [saver stopAnimation];
         CHECK(!saver.isAnimating);
+        CHECK([saver valueForKey:@"link"] == nil);
     }
     printf("Start/stop passed at %.0fx%.0f\n", surface.drawableSize.width, surface.drawableSize.height);
 }
@@ -87,6 +95,14 @@ static void benchmark(FluxRenderer *renderer) {
 int main(int argc, char **argv) {
     @autoreleasepool {
         CHECK(argc == 2);
+        CHECK(FluxTargetFPS(100, NO) == 100);
+        CHECK(FluxTargetFPS(60, NO) == 60);
+        CHECK(FluxTargetFPS(120, NO) == 120);
+        CHECK(FluxTargetFPS(144, NO) == 72);
+        CHECK(FluxTargetFPS(100, YES) == 25);
+        CHECK(FluxTargetFPS(60, YES) == 30);
+        CHECK(FluxTargetFPS(120, YES) == 30);
+        CHECK(FluxTargetFPS(0, YES) == 30);
         [NSApplication sharedApplication];
         NSBundle *bundle = [NSBundle bundleWithPath:[NSString stringWithUTF8String:argv[1]]];
         CHECK(bundle.principalClass);

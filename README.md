@@ -6,7 +6,7 @@ Matrix Flux fills your screen with falling green characters, pale leading edges 
 
 ## Download and install
 
-**[Download Matrix Flux 1.0.0 for Apple Silicon (ZIP)](https://github.com/digizensk/matrix-flux/releases/download/v1.0.0/Matrix-Flux-1.0.0-Apple-Silicon.zip)** · [Release notes and checksum](https://github.com/digizensk/matrix-flux/releases/tag/v1.0.0)
+**[Download Matrix Flux 1.1.0 for Apple Silicon (ZIP)](https://github.com/digizensk/matrix-flux/releases/download/v1.1.0/Matrix-Flux-1.1.0-Apple-Silicon.zip)** · [Release notes and checksum](https://github.com/digizensk/matrix-flux/releases/tag/v1.1.0)
 
 Requires macOS 14 or later on an Apple Silicon Mac. No developer tools are needed for the prebuilt download.
 
@@ -33,12 +33,14 @@ open "build/Matrix Flux.saver"
 
 - Metal draws a grid of 16-point cells in a single instanced draw call per display. The system preview uses smaller cells.
 - Core Text rasterizes the characters from macOS fonts at startup. The GPU reuses that texture and computes the motion, glyph selection and brightness.
-- Each view requests 30 frames per second. Elapsed time drives the animation, so a delayed frame does not slow down the rain.
+- Each display has its own refresh clock. On external power, Matrix Flux targets the screen's refresh rate up to 120 FPS. A 100 Hz monitor can run alongside a 60 Hz MacBook display.
+- Battery power and Low Power Mode lower the target to 30 FPS or less. The renderer chooses a whole number of refreshes per frame, such as 25 FPS at 100 Hz or 30 FPS at 60 Hz. Power changes are checked every two seconds.
+- Rain speed follows elapsed time. The macOS preview and the fallback timer still request 30 FPS. Actual frame rates depend on macOS, the display and system load.
 - Each display tracks its own window size and backing scale. The full grid appears on the first frame.
 
 ## Test and measure
 
-Run `./build.sh test` from a logged-in macOS desktop. Tests render offscreen samples at several aspect ratios, including 5160 × 2160 and 2940 × 1912. They check all ten vertical bands at timestamps from startup to eight hours, then exercise start and stop in hidden windows on the connected displays. The test jumps between timestamps and finishes in seconds.
+Run `./build.sh test` from a logged-in macOS desktop. Tests check the frame rate policy and render offscreen samples at several aspect ratios, including 5160 × 2160 and 2940 × 1912. They check all ten vertical bands at timestamps from startup to eight hours, then exercise start and stop in hidden windows on the connected displays. The test jumps between timestamps and finishes in seconds.
 
 The benchmark reports CPU and GPU time per frame for 180 offscreen renders. It excludes the lock screen, compositor and power consumption. Results vary by device. The initial test machine was an M4 MacBook driving its built-in display and an external ultrawide monitor.
 

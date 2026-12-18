@@ -7,7 +7,7 @@ bundle="$stage/Matrix Flux.saver"
 mkdir -p build
 mkdir -p "$bundle/Contents/"{MacOS,Resources}
 flags=(-O3 -fobjc-arc -Wall -Wextra -arch arm64 -mmacosx-version-min=14.0
-       -framework Cocoa -framework Metal -framework QuartzCore -framework ScreenSaver -framework CoreText)
+       -framework Cocoa -framework Metal -framework QuartzCore -framework ScreenSaver -framework CoreText -framework IOKit)
 plutil -lint Sources/Info.plist
 cp -X Sources/Info.plist "$bundle/Contents/"
 cp -X Sources/Rain.metal "$bundle/Contents/Resources/"
