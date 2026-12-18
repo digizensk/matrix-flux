@@ -4,9 +4,23 @@ Matrix Flux fills your screen with falling green characters, pale leading edges 
 
 ![Green digital rain rendered by Matrix Flux](assets/rain.png)
 
-## Install on your Mac
+## Download and install
 
-You need an Apple Silicon Mac, macOS 14 or later and the Xcode Command Line Tools. If the tools are missing, run `xcode-select --install` in Terminal and finish the installer first.
+**[Download Matrix Flux 1.0.0 for Apple Silicon (ZIP)](https://github.com/digizensk/matrix-flux/releases/download/v1.0.0/Matrix-Flux-1.0.0-Apple-Silicon.zip)** · [Release notes and checksum](https://github.com/digizensk/matrix-flux/releases/tag/v1.0.0)
+
+Requires macOS 14 or later on an Apple Silicon Mac. No developer tools are needed for the prebuilt download.
+
+1. Unzip the download in Finder if your browser hasn't already done so.
+2. Double-click **Matrix Flux.saver**. Choose the current user if prompted.
+3. In System Settings, search for **Screen Saver** and select **Matrix Flux**. On recent versions of macOS, look under **Wallpaper → Screen Saver → Other**.
+
+The download is ad hoc signed and has not been notarized by Apple. If macOS cannot verify the developer, [review Apple's guidance](https://support.apple.com/en-us/102445). Only if you trust the download, look for **Open Anyway** for Matrix Flux in **System Settings → Privacy & Security** after the first attempt.
+
+To remove it, select another screen saver and move `~/Library/Screen Savers/Matrix Flux.saver` to the Trash for a current-user install.
+
+## Build from source (optional)
+
+Install the Xcode Command Line Tools with `xcode-select --install` if needed. Then run the following in Terminal.
 
 ```sh
 git clone https://github.com/digizensk/matrix-flux.git
@@ -14,12 +28,6 @@ cd matrix-flux
 ./build.sh
 open "build/Matrix Flux.saver"
 ```
-
-Choose the current user when macOS asks where to install it. In System Settings, search for **Screen Saver**, open the custom screen savers and select **Matrix Flux**. On recent versions of macOS, look under **Wallpaper → Screen Saver → Other**.
-
-The build signs the screen saver locally. It does not install a background service, access the network or require a separate font download. No notarized installer is provided.
-
-To remove it, first select another screen saver. For a current-user install, move `~/Library/Screen Savers/Matrix Flux.saver` to the Trash.
 
 ## Rendering
 
